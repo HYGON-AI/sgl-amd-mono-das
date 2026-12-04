@@ -1,10 +1,13 @@
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+
 """LightOP capability and dispatch logging shared by the HCU stages."""
 
 import logging
 from functools import cache
 
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("sgl_hcu_mono.common.lightop")
 
 
 @cache

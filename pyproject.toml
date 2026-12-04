@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "sgl-amd-mono"
 version = "0.1.0.dev0"
-description = "Monokernels for SGLang on AMD Instinct GPUs"
+description = "GPU monokernels for SGLang, including DeepSeek V4.1 Flash on Hygon HCUs"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"

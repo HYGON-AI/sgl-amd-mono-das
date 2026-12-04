@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+
 """K2 routing on TP2/TP4/TP8 with graph-safe RCCL collectives."""
 
 import os

@@ -1,4 +1,6 @@
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
 # SPDX-License-Identifier: Apache-2.0
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 # Fixtures and FP64 reference adapted from sgl-amd-mono 48b650ef
 # test/kernels/test_deepseek_v41_k2i.py (from sgl-project/sglang#43984).
 """K2i scorer, two-level candidate pipeline and graph replay on gfx938."""

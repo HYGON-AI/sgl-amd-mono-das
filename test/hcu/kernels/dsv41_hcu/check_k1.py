@@ -1,3 +1,8 @@
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+# Adapted from test/kernels/deepseek_v41/check_k1.py in the upstream SGLang monokernel library.
+
 """K1 V4 KV cache write, adapted from the upstream K1 byte comparison."""
 
 import pytest

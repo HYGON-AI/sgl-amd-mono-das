@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """The SGLang names this package reads (RFC #43949), pinned on CPU against the
 installed SGLang.
 

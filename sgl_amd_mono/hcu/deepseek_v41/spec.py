@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+
 """Dispatch into the HCU SGLang runtime's comparable stage boundaries."""
 
 import logging
@@ -12,7 +15,7 @@ from .glue import dispatch
 
 SGLANG_READS = {"srt/plugins/hook_registry.py": ("HookRegistry", "HookType")}
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("sgl_hcu_mono.deepseek_v41.spec")
 # Community test limits at 48 rows, from sgl-amd-mono 48b650ef.
 MAX_TEST_ROWS = 48
 QUICK_WIDTHS = (1, 2, 5, 6, 7, 11, 12, 13, 24, 47, 48)

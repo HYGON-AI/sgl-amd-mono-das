@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+
 """FFN routing arithmetic and graph replay at community K2/FFN widths."""
 
 import pytest

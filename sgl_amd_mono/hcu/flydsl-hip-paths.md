@@ -49,5 +49,5 @@ PYTHONPATH="${DAS_ROOT:-$PWD/../sglang-das}/python" python3 -m sglang.bench_serv
     --request-rate inf --random-range-ratio 1.0 --warmup-requests 0 --port 10128 \
     --profile --profile-activities CPU GPU --profile-by-stage \
     --profile-stages prefill decode --profile-num-steps 10 \
-    --profile-output-dir /home/projects/deepseekv41flash/profile/gfx938-dsv41-fusions
+    --profile-output-dir "$PWD/profiles/gfx938-dsv41-fusions"
 ```

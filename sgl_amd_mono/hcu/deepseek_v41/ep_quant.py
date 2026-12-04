@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+
 """Keep the TP8 FP8 activation scale groups in the EP8 down projection."""
 
 from functools import cache
@@ -15,7 +18,7 @@ SGLANG_READS = {
     "srt/plugins/hook_registry.py": ("HookRegistry", "HookType"),
 }
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("sgl_hcu_mono.deepseek_v41.ep_quant")
 TP8_GROUPS = 8
 TP8_GROUP_WIDTH = 288
 EP8_WIDTH = TP8_GROUPS * TP8_GROUP_WIDTH

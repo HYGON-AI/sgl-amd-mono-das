@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+
 """Community K1 and K2/FFN assertions for the adapted sub-operations."""
 
 from dsv41_hcu.check_dspark_verify import test_greedy_verify_graph

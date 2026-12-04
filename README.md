@@ -40,6 +40,11 @@ The library implements SGLang's monokernel interface ([RFC #43949](https://githu
 
 DeepSeek-V4.1-Flash with channel-wise FP8 weights supports single-node TP8 on gfx938 through the DAS HCU plugin. See the [HCU setup and validation](sgl_amd_mono/hcu/README.md).
 
+This fork is based on the Apache-2.0 upstream project `sgl-project/sgl-amd-mono`, branch `main`, at [`3ee5a58216553d09f39449818a84018e10812b3d`](https://github.com/sgl-project/sgl-amd-mono/tree/3ee5a58216553d09f39449818a84018e10812b3d).
+Modified by Hygon Information Technology Co., Ltd.
+
+The gfx938 changes are licensed under Apache-2.0 and incorporate work from the [Hygon HCU plugin](https://github.com/luosyx/sgl-hcu-mono/tree/1b6f850df7f6df60f8c9d556c05991a32430ca77). The HCU K1 and K2i tests adapt the [upstream K1 checks](https://github.com/sgl-project/sgl-amd-mono/blob/48b650ef3c794c4872a83048d5158932e9ac0356/test/kernels/deepseek_v41/check_k1.py) and [K2i fixtures and reference](https://github.com/sgl-project/sgl-amd-mono/blob/48b650ef3c794c4872a83048d5158932e9ac0356/test/kernels/test_deepseek_v41_k2i.py). Hygon's copyright covers its contributions. See [NOTICE](NOTICE) for the upstream and third-party attributions.
+
 ## Quick Start
 
 ### Requirements

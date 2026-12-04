@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+
 set -euo pipefail
 
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
@@ -9,7 +12,7 @@ if [[ -z ${DAS_ROOT:-} && ! -d "$das_root/python" ]]; then
         das_root="$repo/../../sglang-repo-main/sglang-das"
     fi
 fi
-runtime=${SGL_HCU_RUNTIME:-/tmp/sgl-amd-mono-hcu-runtime}
+runtime=${SGL_HCU_RUNTIME:-${XDG_DATA_HOME:-$HOME/.local/share}/sgl-hcu-mono/runtime}
 default_checkpoint=/model/DeepSeek-V4.1-Flash-Channel-FP8
 if [[ ! -f "$default_checkpoint/config.json" ]]; then
     default_checkpoint=/model/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8-wo_a-markov_head-lm_head

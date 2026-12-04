@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+
 """Greedy subset of the AMD DSpark Markov stage against BF16 SGLang arithmetic."""
 
 import pytest

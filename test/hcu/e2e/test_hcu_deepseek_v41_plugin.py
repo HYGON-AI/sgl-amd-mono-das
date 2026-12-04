@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+
 """Load the package via SGLang's actual plugin registry in a clean process."""
 
 from importlib.metadata import entry_points
@@ -18,7 +21,7 @@ def test_plugin_hooks(enabled):
     if not any(
         ep.name == "sgl_hcu_mono" for ep in entry_points(group="sglang.srt.plugins")
     ):
-        pytest.skip("install sgl-amd-mono to exercise entry-point discovery")
+        pytest.skip("install the HCU plugin wheel to exercise SGLang entry-point discovery")
 
     targets = [f"{module}.{target}" for module, target, _, _ in (_TARGET, *_STAGES)]
     script = """

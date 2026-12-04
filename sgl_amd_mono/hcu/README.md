@@ -11,7 +11,7 @@ See [FlyDSL and HIP paths](flydsl-hip-paths.md) for the per-stage source mapping
 
 ## Build and install
 
-Use `sglang-das` main at `f0de515`. The nmz26 runtime is the
+Use `sglang-das` main at `f0de515`. The tested runtime uses the
 `20261120-1024-dpskv4` image with Python 3.10 and DTK 2604.1. Place the
 `sglang-das` checkout beside this repository, or set `DAS_ROOT`.
 
@@ -22,7 +22,7 @@ LightOP with the serving image's Torch and DTK and set
 LightOP `a42e515`, based on `master` at `183d217`. Reuse the compatible wheel
 by setting `LIGHTOP_WHEEL` to its absolute path. To build it from the adjacent
 LightOP checkout, run the following from this repository. Set
-`LIGHTOP_ROOT=../lightop-dsv41-fusions` on nmz26.
+`LIGHTOP_ROOT` to the path of your LightOP checkout.
 
 ```bash
 lightop_repo=$(cd "${LIGHTOP_ROOT:-../lightop-mono-dsv41-gfx938}" && pwd -P)
@@ -35,10 +35,12 @@ PYTORCH_ROCM_ARCH=gfx938 MAX_JOBS=12 python3 -m pip wheel \
 LIGHTOP_WHEEL=$(find "$lightop_build/wheels" -name 'lightop-*.whl' -print -quit)
 ```
 
-Build the repository wheel and install both into an isolated runtime.
+Build the repository wheel and install both into a per-user runtime. If the wheels
+are already installed in a trusted directory, set `SGL_HCU_RUNTIME` to that path
+before launching the server.
 
 ```bash
-export SGL_HCU_RUNTIME=/tmp/sgl-amd-mono-hcu-runtime
+export SGL_HCU_RUNTIME="${SGL_HCU_RUNTIME:-${XDG_DATA_HOME:-$HOME/.local/share}/sgl-hcu-mono/runtime}"
 mono_wheels=$(mktemp -d /tmp/sgl-amd-mono-wheels.XXXXXX)
 python3 -m pip wheel --no-deps --no-build-isolation -w "$mono_wheels" .
 python3 -m pip install --no-deps --no-build-isolation \
@@ -48,7 +50,6 @@ python3 -m pip install --no-deps --no-build-isolation \
 ## Serve and verify TP8
 
 The launcher uses the `/model/DeepSeek-V4.1-Flash-Channel-FP8` mount if present.
-On nmz26 it finds `/model/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8-wo_a-markov_head-lm_head`.
 Set `DEEPSEEK_V41_FLASH_MODEL_PATH` to select another mount.
 
 ```bash
