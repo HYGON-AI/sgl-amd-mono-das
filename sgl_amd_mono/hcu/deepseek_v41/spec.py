@@ -121,7 +121,7 @@ def _compatible(module, path, expected):
             target = getattr(target, attr)
         return tuple(signature(target).parameters) == expected
     except (ImportError, AttributeError, OSError, ValueError, TypeError) as exc:
-        logger.info("DeepSeek V4.1 hook unavailable for %s.%s: %s", module, path, exc)
+        logger.info("DeepSeek V4.1 hook unavailable for %s (%s)", path, type(exc).__name__)
         return False
 
 
@@ -174,7 +174,7 @@ def install_registry_stage_hooks():
         raise RuntimeError("No compatible DeepSeek V4.1 LightOP stage hooks")
     _register_hooks(hooks)
     HookRegistry.apply_hooks()
-    if missing := [target for target, _ in hooks if target not in HookRegistry._patched]:
+    if missing := [hook.__name__ for target, hook in hooks if target not in HookRegistry._patched]:
         raise RuntimeError(f"Could not apply DeepSeek V4.1 stage hooks: {missing}")
 
 

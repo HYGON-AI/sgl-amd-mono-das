@@ -15,7 +15,10 @@ def native():
     try:
         from lightop import attention, op
     except (ImportError, OSError) as exc:
-        logger.warning("DeepSeek V4.1 LightOP unavailable: %s", exc)
+        logger.warning(
+            "DeepSeek V4.1 could not load LightOP (%s). Check the wheel and its runtime libraries.",
+            type(exc).__name__,
+        )
         return None, 0
     return op, getattr(attention, "PAGED_MQA_LOGITS_FP4_ABI", 0)
 
